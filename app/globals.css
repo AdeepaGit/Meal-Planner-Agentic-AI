@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Color values below are pinned to .ai/DESIGN.md Section 2 (Core Design
+ * Tokens) via the mapping table in Section 2.3. If a value changes here,
+ * update DESIGN.md in the same change, and vice versa - they must never
+ * drift apart. Components should consume these through the semantic
+ * Tailwind classes (bg-primary, text-foreground, bg-muted, ...), not
+ * hard-coded hex values.
+ */
+:root {
+  --card: #ffffff; /* --color-surface */
+  --card-foreground: #0b1c30; /* --color-text-primary */
+  --popover: #ffffff; /* --color-surface */
+  --popover-foreground: #0b1c30; /* --color-text-primary */
+  --primary: #006c49; /* --color-primary */
+  --primary-foreground: #ffffff; /* --color-on-primary */
+  --secondary: #eff4ff; /* --color-surface-muted */
+  --secondary-foreground: #0b1c30; /* --color-text-primary */
+  --muted: #eff4ff; /* --color-surface-muted */
+  --muted-foreground: #41536a; /* --color-text-secondary */
+  --accent: #dae2fd; /* --color-selected */
+  --accent-foreground: #0b1c30; /* --color-text-primary */
+  --destructive: #d92d3a; /* --color-error */
+  --border: #d6dde5; /* --color-border */
+  --input: #d6dde5; /* --color-border */
+  --ring: #006c49; /* --color-primary */
+  --chart-1: oklch(0.879 0.169 91.605);
+  --chart-2: oklch(0.769 0.188 70.08);
+  --chart-3: oklch(0.666 0.179 58.318);
+  --chart-4: oklch(0.555 0.163 48.998);
+  --chart-5: oklch(0.473 0.137 46.201);
+  /* 0.625rem (10px) yields radius-sm/md/lg of 6/8/10px via the @theme
+     multipliers above, matching DESIGN.md Section 5 exactly; radius-xl
+     computes to 14px vs. the spec's 12px - an accepted, documented
+     deviation (see DESIGN.md Section 2.3). */
+  --radius: 0.625rem;
+  --sidebar: #eff4ff; /* --color-surface-muted */
+  --sidebar-foreground: #0b1c30; /* --color-text-primary */
+  --sidebar-primary: #006c49; /* --color-primary */
+  --sidebar-primary-foreground: #ffffff; /* --color-on-primary */
+  --sidebar-accent: #dae2fd; /* --color-selected */
+  --sidebar-accent-foreground: #0b1c30; /* --color-text-primary */
+  --sidebar-border: #d6dde5; /* --color-border */
+  --sidebar-ring: #006c49; /* --color-primary */
+  --background: #f8f9ff; /* --color-background */
+  --foreground: #0b1c30; /* --color-text-primary */
+}
+
+/*
+ * Dark mode is unspecified by .ai/DESIGN.md (Section 1 describes a
+ * light-only aesthetic; no reference screenshot has a dark variant).
+ * These are shadcn scaffold defaults, not design-approved values - do
+ * not treat them as a real dark theme without a product decision.
+ */
+.dark {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.432 0.095 166.913);
+  --primary-foreground: oklch(0.979 0.021 166.113);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.552 0.016 285.938);
+  --chart-1: oklch(0.879 0.169 91.605);
+  --chart-2: oklch(0.769 0.188 70.08);
+  --chart-3: oklch(0.666 0.179 58.318);
+  --chart-4: oklch(0.555 0.163 48.998);
+  --chart-5: oklch(0.473 0.137 46.201);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.696 0.17 162.48);
+  --sidebar-primary-foreground: oklch(0.262 0.051 172.552);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
